@@ -1,0 +1,68 @@
+{
+  "oil_airline_hedge": {
+    "total_return_pct": 3.71,
+    "ann_return_pct": 2.54,
+    "max_drawdown_pct": 57.18,
+    "sharpe": 1.589,
+    "num_trades": 18,
+    "win_rate_pct": 44.44,
+    "final_capital": 103705.22,
+    "strategy": "oil_airline_hedge",
+    "description": "油价-航空对冲：油价大跌时买入航空股"
+  },
+  "oil_momentum": {
+    "total_return_pct": -27.72,
+    "ann_return_pct": -20.08,
+    "max_drawdown_pct": 64.18,
+    "sharpe": 0.989,
+    "num_trades": 8,
+    "win_rate_pct": 12.5,
+    "final_capital": 72278.92,
+    "strategy": "oil_momentum",
+    "description": "原油动量突破：突破20日高点买入"
+  },
+  "rsi_mean_reversion": {
+    "total_return_pct": 0.0,
+    "ann_return_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "sharpe": 0.0,
+    "num_trades": 0,
+    "win_rate_pct": 0,
+    "final_capital": 100000.0,
+    "strategy": "rsi_mean_reversion",
+    "description": "RSI均值回归：黄金RSI<30买入，>70卖出"
+  },
+  "macd_trend": {
+    "total_return_pct": -29.87,
+    "ann_return_pct": -21.73,
+    "max_drawdown_pct": 65.7,
+    "sharpe": 1.583,
+    "num_trades": 19,
+    "win_rate_pct": 26.32,
+    "final_capital": 70127.24,
+    "strategy": "macd_trend",
+    "description": "MACD趋势跟踪：中国海油MACD金叉买入"
+  },
+  "bollinger_mean_reversion": {
+    "total_return_pct": 19.71,
+    "ann_return_pct": 13.23,
+    "max_drawdown_pct": 53.68,
+    "sharpe": 0.875,
+    "num_trades": 5,
+    "win_rate_pct": 80.0,
+    "final_capital": 119714.67,
+    "strategy": "bollinger_mean_reversion",
+    "description": "布林带均值回归：NVDA跌破下轨买入"
+  },
+  "gold_safe_haven": {
+    "total_return_pct": 2.78,
+    "ann_return_pct": 1.91,
+    "max_drawdown_pct": 52.71,
+    "sharpe": 1.543,
+    "num_trades": 17,
+    "win_rate_pct": 58.82,
+    "final_capital": 102778.49,
+    "strategy": "gold_safe_haven",
+    "description": "黄金避险联动：科技股大跌时买入黄金"
+  }
+}
