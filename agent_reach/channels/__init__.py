@@ -15,6 +15,7 @@ from .reddit import RedditChannel
 from .rss import RSSChannel
 from .bilibili import BilibiliChannel
 from .exa_search import ExaSearchChannel
+from .tavily import TavilyChannel
 from .xiaohongshu import XiaoHongShuChannel
 from .douyin import DouyinChannel
 from .linkedin import LinkedInChannel
@@ -22,7 +23,9 @@ from .wechat import WeChatChannel
 from .weibo import WeiboChannel
 from .xiaoyuzhou import XiaoyuzhouChannel
 from .v2ex import V2EXChannel
+from .hackernews import HackerNewsChannel
 from .xueqiu import XueqiuChannel
+from .kospi import KospiChannel
 
 
 ALL_CHANNELS: List[Channel] = [
@@ -38,9 +41,12 @@ ALL_CHANNELS: List[Channel] = [
     WeiboChannel(),
     XiaoyuzhouChannel(),
     V2EXChannel(),
+    HackerNewsChannel(),
     XueqiuChannel(),
+    KospiChannel(),
     RSSChannel(),
     ExaSearchChannel(),
+    TavilyChannel(),
     WebChannel(),
 ]
 

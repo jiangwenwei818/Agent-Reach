@@ -844,6 +844,211 @@ class GoldHaven(Strategy):
 
 
 # ------------------------------------------------------------------ #
+# 策略 7: WTI-布伦特价差套利
+# ------------------------------------------------------------------ #
+
+class OilSpreadArb(Strategy):
+    """WTI-布伦特价差均值回归套利。
+
+    正常情况下布伦特比WTI贵$3-8。当价差偏离均值过大时交易回归：
+    - 价差异常扩大（布伦特远贵于WTI）→ 做多WTI、做空布伦特
+    - 价差异常缩小或反转（WTI反超布伦特）→ 做空WTI、做多布伦特
+    用单边简化：价差反转时做空WTI（因为WTI被投机过度推高）。
+    """
+
+    name = "WTI-布伦特价差"
+    description = "WTI反超布伦特时做空WTI，价差回归时平仓"
+    default_params = {
+        "wti_symbol": "CL=F",
+        "brent_symbol": "BZ=F",
+        "spread_ma_period": 10,      # 价差均线周期
+        "entry_std": 1.5,            # 偏离几个标准差入场
+        "stop_loss": 8.0,
+    }
+
+    def run(self) -> BacktestResult:
+        wti_sym = self.params["wti_symbol"]
+        brt_sym = self.params["brent_symbol"]
+        ma_period = int(self.params["spread_ma_period"])
+        entry_std = self.params["entry_std"]
+        stop_loss = self.params["stop_loss"]
+
+        data = load_multi_bars([wti_sym, brt_sym])
+        if not data.get(wti_sym) or not data.get(brt_sym):
+            print(f"  缺少数据: {wti_sym} 或 {brt_sym}")
+            return self.result()
+
+        wti_d = bars_to_dict(data[wti_sym])
+        brt_d = bars_to_dict(data[brt_sym])
+        dates = align_dates(data[wti_sym], data[brt_sym])
+
+        if len(dates) < ma_period + 1:
+            print(f"  数据不足 ({len(dates)} 天)")
+            return self.result()
+
+        # 计算每日价差序列 (Brent - WTI)
+        spreads = [brt_d[d].close - wti_d[d].close for d in dates]
+
+        # 计算价差的移动均线和标准差
+        spread_ma: list[float | None] = [None] * len(dates)
+        spread_std_vals: list[float | None] = [None] * len(dates)
+        for i in range(ma_period - 1, len(dates)):
+            window = spreads[i - ma_period + 1 : i + 1]
+            avg = sum(window) / ma_period
+            std = (sum((x - avg) ** 2 for x in window) / ma_period) ** 0.5
+            spread_ma[i] = avg
+            spread_std_vals[i] = std
+
+        for i, date in enumerate(dates):
+            if spread_ma[i] is None:
+                self.record_equity(date)
+                continue
+
+            wti_price = wti_d[date].close
+            current_spread = spreads[i]
+            mean = spread_ma[i]
+            std = spread_std_vals[i]
+
+            if std == 0:
+                self.record_equity(date)
+                continue
+
+            z_score = (current_spread - mean) / std
+
+            # 价差异常缩小（WTI反超布伦特）→ 做空WTI
+            if z_score < -entry_std and not self.has_position(wti_sym):
+                self.sell(wti_sym, date, wti_price)
+
+            # 价差异常扩大（布伦特远贵于WTI）→ 做多WTI
+            elif z_score > entry_std and not self.has_position(wti_sym, "long"):
+                if self.has_position(wti_sym, "short"):
+                    self.close_position(wti_sym, date, wti_price)
+                self.buy(wti_sym, date, wti_price)
+
+            # 平仓条件：价差回归均值
+            elif self.has_position(wti_sym):
+                for trade in self.open_trades[:]:
+                    if trade.symbol != wti_sym:
+                        continue
+                    unrealized = (
+                        (wti_price - trade.entry_price) / trade.entry_price * 100
+                        if trade.direction == "long"
+                        else (trade.entry_price - wti_price) / trade.entry_price * 100
+                    )
+                    # 价差回到均值附近 → 平仓
+                    if abs(z_score) < 0.5:
+                        trade.close(date, wti_price)
+                        self.equity += trade.pnl_pct
+                        self.open_trades.remove(trade)
+                    elif unrealized < -stop_loss:
+                        trade.close(date, wti_price)
+                        self.equity += trade.pnl_pct
+                        self.open_trades.remove(trade)
+
+            self.record_equity(date)
+
+        # 强制平仓
+        last_date = dates[-1]
+        for trade in self.open_trades[:]:
+            price = wti_d[last_date].close
+            trade.close(last_date, price)
+            self.equity += trade.pnl_pct
+            self.open_trades.remove(trade)
+
+        return self.result()
+
+
+# ------------------------------------------------------------------ #
+# 策略 8: 油价见顶信号（RSI背离 + 价差反转）
+# ------------------------------------------------------------------ #
+
+class OilTopSignal(Strategy):
+    """综合油价见顶信号策略。
+
+    当同时满足以下条件时做空原油ETF：
+    1. WTI RSI > 65（接近超买）
+    2. WTI 反超布伦特（价差反转）
+    做空后在 RSI 回到 50 以下或止损时平仓。
+    """
+
+    name = "油价见顶信号"
+    description = "RSI超买+价差反转时做空原油ETF"
+    default_params = {
+        "wti_symbol": "CL=F",
+        "brent_symbol": "BZ=F",
+        "trade_symbol": "USO",
+        "rsi_entry": 65.0,
+        "rsi_exit": 50.0,
+        "stop_loss": 10.0,
+    }
+
+    def run(self) -> BacktestResult:
+        wti_sym = self.params["wti_symbol"]
+        brt_sym = self.params["brent_symbol"]
+        trade_sym = self.params["trade_symbol"]
+        rsi_entry = self.params["rsi_entry"]
+        rsi_exit = self.params["rsi_exit"]
+        stop_loss = self.params["stop_loss"]
+
+        data = load_multi_bars([wti_sym, brt_sym, trade_sym])
+        for s in [wti_sym, brt_sym, trade_sym]:
+            if not data.get(s):
+                print(f"  缺少数据: {s}")
+                return self.result()
+
+        wti_d = bars_to_dict(data[wti_sym])
+        brt_d = bars_to_dict(data[brt_sym])
+        trade_d = bars_to_dict(data[trade_sym])
+        dates = align_dates(data[wti_sym], data[brt_sym], data[trade_sym])
+
+        if len(dates) < 16:
+            print(f"  数据不足 ({len(dates)} 天)")
+            return self.result()
+
+        wti_closes = [wti_d[d].close for d in dates]
+        rsi_vals = rsi(wti_closes)
+
+        for i, date in enumerate(dates):
+            if rsi_vals[i] is None:
+                self.record_equity(date)
+                continue
+
+            spread = brt_d[date].close - wti_d[date].close
+            trade_price = trade_d[date].close
+            wti_rsi = rsi_vals[i]
+
+            # 入场：RSI > 65 且 WTI 反超布伦特（价差 < 0）
+            if wti_rsi > rsi_entry and spread < 0 and not self.has_position(trade_sym):
+                self.sell(trade_sym, date, trade_price)
+
+            # 平仓
+            elif self.has_position(trade_sym, "short"):
+                for trade in self.open_trades[:]:
+                    if trade.symbol != trade_sym:
+                        continue
+                    unrealized = (trade.entry_price - trade_price) / trade.entry_price * 100
+                    if wti_rsi < rsi_exit:
+                        trade.close(date, trade_price)
+                        self.equity += trade.pnl_pct
+                        self.open_trades.remove(trade)
+                    elif unrealized < -stop_loss:
+                        trade.close(date, trade_price)
+                        self.equity += trade.pnl_pct
+                        self.open_trades.remove(trade)
+
+            self.record_equity(date)
+
+        last_date = dates[-1]
+        for trade in self.open_trades[:]:
+            if last_date in trade_d:
+                trade.close(last_date, trade_d[last_date].close)
+                self.equity += trade.pnl_pct
+                self.open_trades.remove(trade)
+
+        return self.result()
+
+
+# ------------------------------------------------------------------ #
 # 策略注册表
 # ------------------------------------------------------------------ #
 
@@ -854,6 +1059,8 @@ STRATEGIES: dict[str, type[Strategy]] = {
     "macd_trend": MACDTrend,
     "bollinger": BollingerBreakout,
     "gold_haven": GoldHaven,
+    "oil_spread": OilSpreadArb,
+    "oil_top": OilTopSignal,
 }
 
 
