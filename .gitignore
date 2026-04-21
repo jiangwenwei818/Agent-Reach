@@ -10,4 +10,3 @@ build/
 *.log
 .DS_Store
 .claude/worktrees/
-tools/stock_tracker/data/xueqiu_cookie.txt
