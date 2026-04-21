@@ -1,0 +1,97 @@
+{
+  "transactions": [
+    {
+      "id": "70a04745",
+      "date": "2026-04-10T10:00:00+08:00",
+      "symbol": "0100.HK",
+      "action": "buy",
+      "quantity": 20,
+      "price": 948.0,
+      "currency": "HKD",
+      "fees": 0,
+      "note": "MiniMax 初始仓位",
+      "strategy": "contrarian_base"
+    },
+    {
+      "id": "f42e4f97",
+      "date": "2026-04-15T10:14:00+08:00",
+      "symbol": "0100.HK",
+      "action": "buy",
+      "quantity": 20,
+      "price": 923.0,
+      "currency": "HKD",
+      "fees": 0,
+      "note": "GLM V 型反抽假设, 后被板块轮动证伪",
+      "strategy": "pyramiding"
+    },
+    {
+      "id": "efdf4639",
+      "date": "2026-04-10T10:00:00+08:00",
+      "symbol": "9992.HK",
+      "action": "buy",
+      "quantity": 200,
+      "price": 161.8,
+      "currency": "HKD",
+      "fees": 0,
+      "note": "泡泡玛特 6-12 月长线",
+      "strategy": "duan_yongping_long"
+    },
+    {
+      "id": "88e5c9f5",
+      "date": "2026-04-05T10:00:00+08:00",
+      "symbol": "3081.HK",
+      "action": "buy",
+      "quantity": 100,
+      "price": 22.28,
+      "currency": "HKD",
+      "fees": 0,
+      "note": "黄金 ETF 降息预期对冲",
+      "strategy": "gold_hedge"
+    },
+    {
+      "id": "2e4815dd",
+      "date": "2026-04-14T22:30:00+08:00",
+      "symbol": "SNDK",
+      "action": "buy",
+      "quantity": 1,
+      "price": 910.0,
+      "currency": "USD",
+      "fees": 0,
+      "note": "GLM 信息增强后抄底 ",
+      "strategy": "glm_enhanced_prompt"
+    },
+    {
+      "id": "7c7820a6",
+      "date": "2026-04-16T06:38:53.189617+00:00",
+      "symbol": "3690.HK",
+      "action": "buy",
+      "quantity": 100,
+      "price": 88.7,
+      "currency": "HKD",
+      "fees": 0,
+      "note": "美团大额资金流入+距52W高-41%+30-70法先锋仓",
+      "strategy": "sector_rotation_inflow"
+    },
+    {
+      "id": "54f1825f",
+      "date": "2026-04-16T13:57:32.677885+00:00",
+      "symbol": "OKLO",
+      "action": "buy",
+      "quantity": 1,
+      "price": 64.0,
+      "currency": "USD",
+      "fees": 0,
+      "note": "AI能源层Moonshot,SMR核电+Stargate",
+      "strategy": "moonshot_ai_energy"
+    }
+  ],
+  "cash": {
+    "HKD": 91130.0,
+    "USD": 2936.0
+  },
+  "config": {
+    "hkd_usd": 7.78
+  },
+  "created_at": "2026-04-15T09:51:37.695687+00:00",
+  "updated_at": "2026-04-16T13:57:32.677987+00:00"
+}

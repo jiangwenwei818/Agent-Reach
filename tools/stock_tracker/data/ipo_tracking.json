@@ -1,0 +1,109 @@
+{
+  "stocks": {
+    "OKLO": {
+      "name": "OKLO核电",
+      "ipo_price": 22.0,
+      "ipo_date": "2024-05-01",
+      "market": "US",
+      "sector": "AI能源/SMR",
+      "added_at": "2026-04-18T01:29:51.196972"
+    },
+    "RKLB": {
+      "name": "Rocket Lab",
+      "ipo_price": 20.0,
+      "ipo_date": "2024-08-01",
+      "market": "US",
+      "sector": "太空发射",
+      "added_at": "2026-04-18T01:29:51.235964"
+    },
+    "HOOD": {
+      "name": "Robinhood",
+      "ipo_price": 41.0,
+      "ipo_date": "2024-01-01",
+      "market": "US",
+      "sector": "金融科技",
+      "added_at": "2026-04-18T01:29:51.275794"
+    },
+    "APP": {
+      "name": "AppLovin",
+      "ipo_price": 238.0,
+      "ipo_date": "2024-01-01",
+      "market": "US",
+      "sector": "AI广告",
+      "added_at": "2026-04-18T01:29:51.313543"
+    },
+    "RDDT": {
+      "name": "Reddit",
+      "ipo_price": 96.0,
+      "ipo_date": "2024-03-01",
+      "market": "US",
+      "sector": "社交媒体",
+      "added_at": "2026-04-18T01:29:51.350921"
+    },
+    "IONQ": {
+      "name": "IonQ",
+      "ipo_price": 26.0,
+      "ipo_date": "2024-01-01",
+      "market": "US",
+      "sector": "量子计算",
+      "added_at": "2026-04-18T01:29:51.389774"
+    },
+    "FIG": {
+      "name": "Figma",
+      "ipo_price": 116.0,
+      "ipo_date": "2025-09-01",
+      "market": "US",
+      "sector": "设计SaaS",
+      "added_at": "2026-04-18T01:29:51.428122"
+    },
+    "MAIR": {
+      "name": "Madison Air",
+      "ipo_price": 32.0,
+      "ipo_date": "2026-04-16",
+      "market": "US",
+      "sector": "数据中心冷却",
+      "added_at": "2026-04-18T01:29:51.468356"
+    },
+    "ARXS": {
+      "name": "Arxis",
+      "ipo_price": 39.0,
+      "ipo_date": "2026-04-16",
+      "market": "US",
+      "sector": "未知",
+      "added_at": "2026-04-18T01:29:51.508712"
+    },
+    "3277.HK": {
+      "name": "长光辰芯",
+      "ipo_price": 39.88,
+      "ipo_date": "2026-04-17",
+      "market": "HK",
+      "sector": "CMOS芯片",
+      "added_at": "2026-04-18T01:29:51.550663"
+    },
+    "0068.HK": {
+      "name": "群核科技",
+      "ipo_price": 7.62,
+      "ipo_date": "2026-04-17",
+      "market": "HK",
+      "sector": "SaaS设计",
+      "added_at": "2026-04-18T01:29:51.591197"
+    },
+    "3296.HK": {
+      "name": "华勤技术",
+      "ipo_price": 40.18,
+      "ipo_date": "2026-04-23",
+      "market": "HK",
+      "sector": "AI ODM",
+      "added_at": "2026-04-18T01:29:51.630265"
+    },
+    "KLRA": {
+      "name": "Kailera Therapeutics",
+      "ipo_price": 16.0,
+      "ipo_date": "2026-04-17",
+      "market": "US",
+      "sector": "生物制药",
+      "added_at": "2026-04-18T02:25:06.459275"
+    }
+  },
+  "updated": "2026-04-18T02:25:06.459282"
+}
