@@ -361,13 +361,17 @@ PENDING_PLANS = [
 
 def scan_pending_triggers(current_prices: dict) -> dict:
     """扫描所有 pending 计划是否触发"""
-    result = {"triggered": [], "approaching": [], "safe": []}
+    result = {"triggered": [], "approaching": [], "safe": [], "time_based": []}
     for p in PENDING_PLANS:
         sym = p["symbol"]
         if sym not in current_prices:
             continue
         cur = current_prices[sym]
         trg = p["trigger_price"]
+        # 跳过时间触发器 (trigger_price=None)
+        if trg is None:
+            result["time_based"].append({**p, "current": cur})
+            continue
         dist_pct = (cur - trg) / trg * 100
 
         is_triggered = (
