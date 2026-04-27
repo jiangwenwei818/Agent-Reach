@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<title>Kospi Lens — Minimal UI</title>
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --surface-2: #F5F5F3;
+    --ink: #0A0A0B;
+    --ink-2: #545454;
+    --ink-3: #8E8E8E;
+    --line: #EAEAE8;
+    --cream: #FBF5E4;
+    --up: #D64545;
+    --down: #4A8B3A;
+    --warn: #B87820;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: 'Inter', 'Pretendard', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 60px 20px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* Monospace numbers */
+  .num { font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace; font-feature-settings: 'tnum'; letter-spacing: -0.02em; }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .page-header .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--ink);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    position: relative;
+  }
+  .page-header .logo-mark::after {
+    content: '';
+    position: absolute;
+    top: 11px; left: 9px;
+    width: 14px; height: 2px;
+    background: var(--cream);
+    border-radius: 1px;
+  }
+  .page-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .page-header p {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+
+  .mockups-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .phone {
+    width: 390px;
+    height: 820px;
+    background: var(--surface);
+    border-radius: 46px;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.12), 0 0 0 10px #111, 0 0 0 11px #1a1a1a;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .notch {
+    width: 120px;
+    height: 34px;
+    background: #111;
+    border-radius: 20px;
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+  }
+
+  .status-bar {
+    height: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 28px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .screen {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 24px 100px;
+    background: var(--surface);
+  }
+  .screen::-webkit-scrollbar { display: none; }
+
+  /* 小韩 brand mark (super minimal) */
+  .brand-mark {
+    width: 24px; height: 24px;
+    background: var(--ink);
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .brand-mark::after {
+    content: '';
+    position: absolute;
+    top: 9px; left: 7px;
+    width: 10px; height: 1.5px;
+    background: var(--cream);
+    border-radius: 1px;
+  }
+  .brand-mark.sm { width: 18px; height: 18px; }
+  .brand-mark.sm::after { top: 7px; left: 5px; width: 8px; height: 1.5px; }
+  .brand-mark.lg { width: 36px; height: 36px; }
+  .brand-mark.lg::after { top: 13px; left: 11px; width: 14px; height: 2px; }
+
+  /* ======================= Screen 1 ======================= */
+
+  .top-bar {
+    padding: 18px 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .top-bar .date {
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .top-bar h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .top-bar h1 em { font-style: normal; color: var(--ink-3); }
+  .top-bar .icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .top-bar .icon-btn svg { width: 18px; height: 18px; stroke: var(--ink); }
+  .top-bar .icon-btn .dot {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 6px; height: 6px;
+    background: var(--up);
+    border-radius: 50%;
+  }
+
+  /* Hero — minimal */
+  .hero {
+    padding: 0 0 32px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .hero-label::before {
+    content: '';
+    width: 12px; height: 1px;
+    background: var(--ink);
+  }
+  .hero-headline {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero-headline b {
+    background: linear-gradient(180deg, transparent 60%, var(--cream) 60%);
+    font-weight: 700;
+  }
+  .hero-desc {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+  .hero-metrics {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .hero-metric {
+    flex: 1;
+    padding: 16px 0 4px;
+    border-right: 1px solid var(--line);
+  }
+  .hero-metric:last-child { border-right: none; }
+  .hero-metric .k {
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .hero-metric .v {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .hero-metric .v.danger { color: var(--up); }
+
+  /* Signals list */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+  .section-header h2 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .section-header .more {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .signal-row {
+    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .signal-row:last-child { border-bottom: none; }
+  .signal-tag {
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: 4px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .signal-tag.hold { background: #FFF7E8; color: var(--warn); }
+  .signal-tag.watch { background: #F5F5F3; color: var(--ink-2); }
+  .signal-tag.long { background: #EDF5EA; color: var(--down); }
+  .signal-body { flex: 1; min-width: 0; }
+  .signal-body .name {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .signal-body .desc {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .signal-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .signal-right .p {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .signal-right .c {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+
+  /* Ask small-han row */
+  .ask-box {
+    margin-top: 32px;
+    padding: 16px;
+    background: var(--surface-2);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .ask-box .t { flex: 1; font-size: 13px; color: var(--ink-2); }
+  .ask-box .arrow { font-size: 16px; color: var(--ink-3); }
+
+  /* Tab bar */
+  .tab-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 84px;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--line);
+    display: flex;
+    padding: 10px 0 24px;
+  }
+  .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--ink-3);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .tab svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  .tab.active { color: var(--ink); }
+
+  /* ======================= Screen 2 ======================= */
+
+  .stock-hdr {
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stock-hdr .back-btn {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .stock-hdr .title {
+    flex: 1;
+  }
+  .stock-hdr .title .n { font-size: 15px; font-weight: 600; }
+  .stock-hdr .title .c { font-size: 11px; color: var(--ink-3); margin-top: 1px; letter-spacing: 0.04em; }
+
+  .price-block {
+    padding: 28px 0;
+  }
+  .price-block .main-price {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .price-block .main-price .cur { font-size: 22px; color: var(--ink-3); margin-right: 6px; font-weight: 600; }
+  .price-block .fx-row {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 10px;
+    display: flex;
+    gap: 14px;
+  }
+  .price-block .fx-row span { font-weight: 500; }
+  .price-block .change-row {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .price-block .chg-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: #FDECEC;
+    color: var(--up);
+  }
+  .price-block .chg-meta { font-size: 12px; color: var(--ink-3); }
+
+  .tf-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .tf-btn {
+    flex: 1;
+    padding: 12px 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-align: center;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tf-btn.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .chart-wrap {
+    height: 190px;
+    margin-bottom: 32px;
+  }
+
+  /* AI verdict — subtle */
+  .verdict {
+    padding: 20px 0 24px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .verdict-hdr {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .verdict-hdr .label {
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .verdict .decision {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: var(--warn);
+  }
+  .verdict p {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .verdict p b {
+    background: linear-gradient(180deg, transparent 60%, var(--cream) 60%);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Metrics */
+  .metric-list {
+    margin-bottom: 32px;
+  }
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-row .k { font-size: 13px; color: var(--ink-2); }
+  .metric-row .v-wrap {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .metric-row .v {
+    font-size: 14px; font-weight: 700;
+  }
+  .metric-row .bar {
+    width: 50px; height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .metric-row .bar .fill {
+    position: absolute; top: 0; left: 0; height: 100%;
+    background: var(--up);
+    border-radius: 2px;
+  }
+
+  /* Bottom actions */
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .btn-primary {
+    flex: 1;
+    background: var(--ink);
+    color: var(--surface);
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: inherit;
+    letter-spacing: -0.01em;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: inherit;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-secondary svg { width: 16px; height: 16px; }
+
+  /* ======================= Screen 3 ======================= */
+
+  .chat-hdr {
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chat-hdr .back-btn { width: 32px; }
+  .chat-hdr .info { flex: 1; display: flex; align-items: center; gap: 10px; }
+  .chat-hdr .info .meta .n {
+    font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .chat-hdr .info .meta .n .live {
+    width: 6px; height: 6px; background: var(--down);
+    border-radius: 50%;
+  }
+  .chat-hdr .info .meta .s { font-size: 11px; color: var(--ink-3); margin-top: 1px; }
+  .chat-hdr .menu { font-size: 18px; color: var(--ink-3); }
+
+  .chat-area {
+    padding: 24px 0;
+  }
+
+  .msg {
+    margin-bottom: 16px;
+    max-width: 82%;
+  }
+  .msg.bot { margin-right: auto; }
+  .msg.user { margin-left: auto; }
+
+  .msg .bubble {
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .msg.bot .bubble {
+    background: var(--surface-2);
+    color: var(--ink);
+    border-bottom-left-radius: 4px;
+  }
+  .msg.user .bubble {
+    background: var(--ink);
+    color: var(--surface);
+    border-bottom-right-radius: 4px;
+  }
+  .msg.bot .bubble.highlight {
+    background: var(--cream);
+  }
+
+  .msg .timestamp {
+    font-size: 10px;
+    color: var(--ink-3);
+    margin-top: 4px;
+    padding: 0 4px;
+  }
+  .msg.user .timestamp { text-align: right; }
+
+  .chart-msg {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 14px;
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    margin-bottom: 6px;
+  }
+
+  .chart-msg .chart-note {
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .msg .actor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 500;
+    margin-bottom: 4px;
+    padding: 0 4px;
+  }
+
+  .quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .qr {
+    font-size: 12px;
+    color: var(--ink);
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .chat-input {
+    position: absolute;
+    bottom: 100px;
+    left: 24px; right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chat-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--ink);
+    background: transparent;
+  }
+  .chat-input .send {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+
+  .phone-label {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Design notes */
+  .notes {
+    max-width: 900px;
+    margin: 60px auto 0;
+    padding: 40px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+  .notes h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .note-item {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .note-item .t {
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .note-item .d {
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .note-item code {
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 11px;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="logo-mark"></div>
+  <h1>Kospi Lens</h1>
+  <p>Minimal UI · 2026-04</p>
+</div>
+
+<div class="mockups-container">
+
+  <!-- ====================== Screen 1 ====================== -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="num">100%</span>
+      </div>
+      <div class="screen">
+
+        <div class="top-bar">
+          <div>
+            <div class="date">WEDNESDAY · APR 15</div>
+            <h1>Today's brief<em>.</em></h1>
+          </div>
+          <div class="icon-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="dot"></span>
+          </div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+          <div class="hero-label">Primary signal</div>
+          <div class="hero-headline">SK하이닉스 looks like <b>NVDA in late 2021</b>.</div>
+          <div class="hero-desc">放量滞涨 + MA60 偏离 +24%，2021 年 11 月 NVDA 类似形态后 3 个月回撤 22%。建议观望等回踩。</div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <div class="k">MA60 dev</div>
+              <div class="v danger num">+24.4%</div>
+            </div>
+            <div class="hero-metric">
+              <div class="k">RSI</div>
+              <div class="v num">65.6</div>
+            </div>
+            <div class="hero-metric">
+              <div class="k">Vol (ann.)</div>
+              <div class="v danger num">91%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signal list -->
+        <div class="section-header">
+          <h2>Other signals</h2>
+          <span class="more">All (12)</span>
+        </div>
+
+        <div class="signal-row">
+          <span class="signal-tag hold">HOLD</span>
+          <div class="signal-body">
+            <div class="name">삼성전자</div>
+            <div class="desc">Double-top near ₩223K · RSI 65.1</div>
+          </div>
+          <div class="signal-right">
+            <div class="p num">211,000</div>
+            <div class="c up num">+2.18%</div>
+          </div>
+        </div>
+
+        <div class="signal-row">
+          <span class="signal-tag watch">WATCH</span>
+          <div class="signal-body">
+            <div class="name">7709.HK · 二南方海力士</div>
+            <div class="desc">Implied beta 1.44× · decay active</div>
+          </div>
+          <div class="signal-right">
+            <div class="p num">HK$36.06</div>
+            <div class="c up num">+15.95%</div>
+          </div>
+        </div>
+
+        <div class="signal-row">
+          <span class="signal-tag long">LONG</span>
+          <div class="signal-body">
+            <div class="name">KOSPI Index</div>
+            <div class="desc">Breaking above 3,800 long-term trend</div>
+          </div>
+          <div class="signal-right">
+            <div class="p num">3,780</div>
+            <div class="c up num">+1.42%</div>
+          </div>
+        </div>
+
+        <!-- Ask -->
+        <div class="ask-box">
+          <div class="brand-mark"></div>
+          <div class="t">Ask 小韩 anything about Korean stocks</div>
+          <span class="arrow">→</span>
+        </div>
+
+      </div>
+
+      <div class="tab-bar">
+        <div class="tab active">
+          <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          <span>Home</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+          <span>Market</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span>Holdings</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          <span>小韩</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+          <span>You</span>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Home · Today's brief</div>
+  </div>
+
+  <!-- ====================== Screen 2 ====================== -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="num">100%</span>
+      </div>
+      <div class="screen">
+
+        <div class="stock-hdr">
+          <div class="back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </div>
+          <div class="title">
+            <div class="n">SK하이닉스</div>
+            <div class="c">000660 · KOSPI</div>
+          </div>
+          <div class="back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5 20l2-7L1.5 9h7z"/></svg>
+          </div>
+        </div>
+
+        <div class="price-block">
+          <div class="main-price num"><span class="cur">₩</span>1,136,000</div>
+          <div class="fx-row num">
+            <span>≈ HK$6,021</span>
+            <span>US$795</span>
+            <span>¥5,226</span>
+          </div>
+          <div class="change-row">
+            <span class="chg-pill num">▲ +33,000 · +2.99%</span>
+            <span class="chg-meta">1D</span>
+          </div>
+        </div>
+
+        <div class="tf-bar">
+          <div class="tf-btn">1D</div>
+          <div class="tf-btn">1W</div>
+          <div class="tf-btn active">1M</div>
+          <div class="tf-btn">3M</div>
+          <div class="tf-btn">1Y</div>
+          <div class="tf-btn">ALL</div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+            <!-- grid lines -->
+            <line x1="0" y1="30" x2="340" y2="30" stroke="#EAEAE8" stroke-dasharray="1 3"/>
+            <line x1="0" y1="95" x2="340" y2="95" stroke="#EAEAE8" stroke-dasharray="1 3"/>
+            <line x1="0" y1="160" x2="340" y2="160" stroke="#EAEAE8" stroke-dasharray="1 3"/>
+
+            <!-- MA60 (橙色虚线) -->
+            <path d="M0,155 Q80,145 160,130 Q240,115 340,95" fill="none" stroke="#B87820" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.7"/>
+            <!-- MA20 (实线) -->
+            <path d="M0,140 Q50,120 100,105 Q150,95 200,80 T340,35" fill="none" stroke="#545454" stroke-width="1.3"/>
+
+            <!-- Close price line -->
+            <path d="M0,150 L20,135 L40,148 L60,140 L80,130 L100,120 L120,105 L140,95 L160,110 L180,90 L200,75 L220,60 L240,55 L260,45 L280,50 L300,35 L320,30 L340,22" fill="none" stroke="#0A0A0B" stroke-width="1.8"/>
+
+            <!-- 当前价点 -->
+            <circle cx="340" cy="22" r="3" fill="#D64545"/>
+            <line x1="0" y1="22" x2="340" y2="22" stroke="#D64545" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.5"/>
+
+            <!-- labels -->
+            <text x="4" y="28" font-size="9" font-family="JetBrains Mono,monospace" fill="#8E8E8E">1,173K</text>
+            <text x="4" y="100" font-size="9" font-family="JetBrains Mono,monospace" fill="#8E8E8E">950K</text>
+            <text x="4" y="165" font-size="9" font-family="JetBrains Mono,monospace" fill="#8E8E8E">807K</text>
+
+            <text x="336" y="18" font-size="9" font-weight="700" font-family="JetBrains Mono,monospace" fill="#D64545" text-anchor="end">1,136K</text>
+
+            <!-- legend -->
+            <g transform="translate(200,180)">
+              <line x1="0" y1="0" x2="10" y2="0" stroke="#0A0A0B" stroke-width="1.5"/>
+              <text x="14" y="3" font-size="9" fill="#545454">Close</text>
+              <line x1="50" y1="0" x2="60" y2="0" stroke="#545454" stroke-width="1.3"/>
+              <text x="64" y="3" font-size="9" fill="#545454">MA20</text>
+              <line x1="100" y1="0" x2="110" y2="0" stroke="#B87820" stroke-width="1.3" stroke-dasharray="2 2"/>
+              <text x="114" y="3" font-size="9" fill="#545454">MA60</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- AI verdict -->
+        <div class="verdict">
+          <div class="verdict-hdr">
+            <div class="brand-mark sm"></div>
+            <span class="label">小韩 · AI verdict</span>
+          </div>
+          <div class="decision">观望，等回踩</div>
+          <p>Blow-off top 形态加速段。MA60 偏离 <b>+24%</b> 触发历史极端区，类似 2021 年 11 月 NVDA。建议等回踩 <b>₩1,050K</b>（5 日线）或 <b>₩970K</b>（20 日线）再考虑。</p>
+        </div>
+
+        <!-- metrics list -->
+        <div class="metric-list">
+          <div class="metric-row">
+            <span class="k">MA60 deviation</span>
+            <div class="v-wrap">
+              <div class="bar"><div class="fill" style="width:85%"></div></div>
+              <span class="v num up">+24.4%</span>
+            </div>
+          </div>
+          <div class="metric-row">
+            <span class="k">RSI (14)</span>
+            <div class="v-wrap">
+              <div class="bar"><div class="fill" style="width:65%;background:var(--warn)"></div></div>
+              <span class="v num">65.6</span>
+            </div>
+          </div>
+          <div class="metric-row">
+            <span class="k">Volatility (ann.)</span>
+            <div class="v-wrap">
+              <div class="bar"><div class="fill" style="width:91%"></div></div>
+              <span class="v num up">91%</span>
+            </div>
+          </div>
+          <div class="metric-row">
+            <span class="k">20d range position</span>
+            <div class="v-wrap">
+              <div class="bar"><div class="fill" style="width:100%"></div></div>
+              <span class="v num">100%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary">Trade via 英皇证券</button>
+          <button class="btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            Alert
+          </button>
+        </div>
+
+      </div>
+
+      <div class="tab-bar">
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          <span>Home</span>
+        </div>
+        <div class="tab active">
+          <svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+          <span>Market</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span>Holdings</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          <span>小韩</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+          <span>You</span>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Stock detail</div>
+  </div>
+
+  <!-- ====================== Screen 3 ====================== -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="num">100%</span>
+      </div>
+      <div class="screen">
+
+        <div class="chat-hdr">
+          <div class="back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </div>
+          <div class="info">
+            <div class="brand-mark lg"></div>
+            <div class="meta">
+              <div class="n">小韩 <span class="live"></span></div>
+              <div class="s">AI investing copilot</div>
+            </div>
+          </div>
+          <div class="menu">⋯</div>
+        </div>
+
+        <div class="chat-area">
+
+          <div class="msg bot">
+            <div class="actor">
+              <div class="brand-mark sm"></div>
+              <span>小韩</span>
+            </div>
+            <div class="bubble">
+              Morning. 今天韩股开盘前我看了 3 个信号。最紧急的是 SK하이닉스 —— 你要我细讲吗？
+            </div>
+            <div class="timestamp">9:39</div>
+          </div>
+
+          <div class="msg user">
+            <div class="bubble">SK하이닉스 现在可以买吗？</div>
+            <div class="timestamp">9:40</div>
+          </div>
+
+          <div class="msg bot">
+            <div class="actor">
+              <div class="brand-mark sm"></div>
+              <span>小韩</span>
+            </div>
+            <div class="bubble">先看图——</div>
+          </div>
+
+          <div class="msg bot">
+            <div class="chart-msg">
+              <svg viewBox="0 0 280 90" style="width:100%;height:80px;">
+                <path d="M0,80 Q50,68 100,55 Q150,35 200,22 T280,10" fill="none" stroke="#0A0A0B" stroke-width="1.8"/>
+                <path d="M0,85 Q70,78 140,68 Q210,55 280,40" fill="none" stroke="#B87820" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.7"/>
+                <circle cx="275" cy="10" r="3" fill="#D64545"/>
+                <text x="272" y="8" font-size="9" font-weight="700" font-family="JetBrains Mono,monospace" fill="#D64545" text-anchor="end">₩1.14M</text>
+                <text x="2" y="88" font-size="8" fill="#8E8E8E" font-family="JetBrains Mono,monospace">MA60 →</text>
+                <line x1="24" y1="40" x2="272" y2="40" stroke="#B87820" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.3"/>
+              </svg>
+              <div class="chart-note">你现在在红点位置，MA60（橙线）在远下方。偏离 <b>+24.4%</b>。</div>
+            </div>
+          </div>
+
+          <div class="msg bot">
+            <div class="actor">
+              <div class="brand-mark sm"></div>
+              <span>小韩</span>
+            </div>
+            <div class="bubble highlight">
+              我的判断：<b>不追高。</b><br>
+              建议等回到 <b>₩1,050K</b>（5 日线）。历史上这种偏离后 7 天内平均回撤 <b>12%</b>。
+            </div>
+            <div class="timestamp">9:40</div>
+
+            <div class="quick-replies">
+              <span class="qr">看详细数据</span>
+              <span class="qr">和 NVDA 对比</span>
+              <span class="qr">到 ₩1,050K 提醒我</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="chat-input">
+        <input placeholder="Ask 小韩..." value=""/>
+        <div class="send">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          <span>Home</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+          <span>Market</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span>Holdings</span>
+        </div>
+        <div class="tab active">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          <span>小韩</span>
+        </div>
+        <div class="tab">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+          <span>You</span>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Chat · 小韩</div>
+  </div>
+
+</div>
+
+<!-- Design notes -->
+<div class="notes">
+  <h3>Minimal design tokens</h3>
+  <div class="notes-grid">
+    <div class="note-item">
+      <div class="t">Palette</div>
+      <div class="d">
+        ink <code>#0A0A0B</code><br>
+        ink-2 <code>#545454</code><br>
+        bg <code>#FAFAF8</code><br>
+        cream <code>#FBF5E4</code>（唯一暖色, 仅用于 AI 强调）<br>
+        up <code>#D64545</code> · down <code>#4A8B3A</code>
+      </div>
+    </div>
+    <div class="note-item">
+      <div class="t">Typography</div>
+      <div class="d">
+        Inter（中英）+ Pretendard（韩）<br>
+        JetBrains Mono 用于所有价格/指标（tabular-nums 对齐）<br>
+        Display tracking: <code>-0.03em</code> (紧凑现代)
+      </div>
+    </div>
+    <div class="note-item">
+      <div class="t">Layout</div>
+      <div class="d">
+        border-radius: 12-16px（不再是 24px 大圆角）<br>
+        间距主要用 <code>border-bottom: 1px solid line</code><br>
+        卡片几乎无 shadow, 靠 spacing 分层
+      </div>
+    </div>
+    <div class="note-item">
+      <div class="t">小韩 mascot</div>
+      <div class="d">
+        从 KakaoPay 大圆脸 → 极简几何 mark：<br>
+        <span class="brand-mark sm" style="display:inline-block;vertical-align:middle;margin:0 4px"></span>
+        深色圆 + 米黄一笔微笑。<br>
+        保留记忆点, 但不抢画面。
+      </div>
+    </div>
+    <div class="note-item">
+      <div class="t">Color strategy</div>
+      <div class="d">
+        95% 黑白灰 + 5% 彩色。<br>
+        红只用于 1.涨幅 2.警告指标 3.AI verdict 价位标注。<br>
+        米黄 <code>#FBF5E4</code> highlight 是品牌温度所在。
+      </div>
+    </div>
+    <div class="note-item">
+      <div class="t">Icons</div>
+      <div class="d">
+        替换所有 emoji → 线性 1.7 stroke icons（Lucide / Phosphor 风格）<br>
+        Tab bar, buttons, inline indicators 全线性化<br>
+        Emoji 只保留在用户聊天输入, 不在系统 UI
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

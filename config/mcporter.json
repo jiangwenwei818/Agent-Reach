@@ -3,6 +3,9 @@
     "exa": {
       "baseUrl": "https://mcp.exa.ai/mcp"
     },
+    "tavily": {
+      "baseUrl": "https://mcp.tavily.com/mcp"
+    },
     "xiaohongshu": {
       "baseUrl": "http://localhost:18060/mcp"
     }

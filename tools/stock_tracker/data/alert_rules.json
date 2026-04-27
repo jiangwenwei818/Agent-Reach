@@ -1,0 +1,523 @@
+{
+  "2513.HK": [
+    {
+      "name": "止损",
+      "direction": "below",
+      "price": 835,
+      "msg": "智谱跌破835止损线！立刻止损"
+    },
+    {
+      "name": "止盈",
+      "direction": "above",
+      "price": 925,
+      "msg": "智谱突破925双顶阻力！考虑止盈"
+    },
+    {
+      "name": "移动止盈+5%",
+      "direction": "below",
+      "price": 0,
+      "msg": "智谱触发移动止损",
+      "dynamic": true
+    },
+    {
+      "name": "暴跌",
+      "direction": "change_below",
+      "price": -8,
+      "msg": "智谱单日暴跌超8%"
+    },
+    {
+      "name": "暴涨",
+      "direction": "change_above",
+      "price": 10,
+      "msg": "智谱单日暴涨超10%"
+    }
+  ],
+  "0100.HK": [
+    {
+      "name": "灾难止损-780",
+      "direction": "below",
+      "price": 780,
+      "msg": "🚨 MiniMax跌破$780灾难线! 反直觉持有失效,全仓止损"
+    },
+    {
+      "name": "4/15低点预警-820",
+      "direction": "below",
+      "price": 820,
+      "msg": "⚠️ MiniMax回到4/15低点$820附近,观察是否二次探底"
+    },
+    {
+      "name": "减仓目标1-960",
+      "direction": "above",
+      "price": 960,
+      "msg": "🎯 MiniMax反弹到$960(+18%从$815),考虑减新仓20股锁利"
+    },
+    {
+      "name": "减仓目标2-1000",
+      "direction": "above",
+      "price": 1000,
+      "msg": "🎯 MiniMax突破$1000,减剩余仓位或全清,反弹完成"
+    },
+    {
+      "name": "单日大跌",
+      "direction": "change_below",
+      "price": -5,
+      "msg": "MiniMax单日跌超5% - 检查反直觉持有4条件是否仍满足"
+    },
+    {
+      "name": "单日大涨",
+      "direction": "change_above",
+      "price": 8,
+      "msg": "MiniMax单日涨超8% - 反弹加速,考虑减仓锁利"
+    }
+  ],
+  "CL=F": [
+    {
+      "name": "油价反弹",
+      "direction": "above",
+      "price": 105,
+      "msg": "WTI反弹到$105，关注做空机会"
+    },
+    {
+      "name": "油价崩盘",
+      "direction": "below",
+      "price": 80,
+      "msg": "WTI跌破$80，停火预期充分消化"
+    }
+  ],
+  "GC=F": [
+    {
+      "name": "黄金新高",
+      "direction": "above",
+      "price": 5000,
+      "msg": "黄金突破$5000！"
+    },
+    {
+      "name": "黄金回调",
+      "direction": "below",
+      "price": 4500,
+      "msg": "黄金跌破$4500支撑"
+    }
+  ],
+  "9992.HK": [
+    {
+      "name": "止损预警-148",
+      "direction": "below",
+      "price": 148,
+      "msg": "⚠️ 泡泡玛特接近$145 V底止损线，4/2低点仅差$3.2"
+    },
+    {
+      "name": "V底破位止损",
+      "direction": "below",
+      "price": 145,
+      "msg": "🚨 泡泡玛特跌破$145 V底！段永平逻辑失效，考虑止损"
+    },
+    {
+      "name": "第一阻力突破",
+      "direction": "above",
+      "price": 175,
+      "msg": "泡泡玛特站上$175 MA5，第一波反弹确认"
+    },
+    {
+      "name": "第一段止盈-190",
+      "direction": "above",
+      "price": 190,
+      "msg": "🎯 泡泡玛特达$190 (+18%)，卖出60股锁定第一段利润"
+    },
+    {
+      "name": "第二段止盈-225",
+      "direction": "above",
+      "price": 225,
+      "msg": "🎯 泡泡玛特达$225 (+40%)，卖出70股锁定第二段利润"
+    },
+    {
+      "name": "第三段止盈-260",
+      "direction": "above",
+      "price": 260,
+      "msg": "🎯 泡泡玛特达$260 (+62%)，准备卖出剩余70股段永平长期段"
+    },
+    {
+      "name": "顶部全部止盈-290",
+      "direction": "above",
+      "price": 290,
+      "msg": "🏆 泡泡玛特达$290 (+80%)，技术面见顶信号，全部止盈"
+    },
+    {
+      "name": "单日大跌-派发警示",
+      "direction": "change_below",
+      "price": -5,
+      "msg": "泡泡玛特单日跌超5%，警惕派发信号"
+    },
+    {
+      "name": "单日大涨-反弹确认",
+      "direction": "change_above",
+      "price": 5,
+      "msg": "泡泡玛特单日涨超5%，反弹趋势确认"
+    }
+  ],
+  "SNDK": [
+    {
+      "name": "短线试探区-940",
+      "direction": "below",
+      "price": 940,
+      "msg": "SNDK跌至$940 - GLM基准回调位上沿,P/E 9.4x,可1-2股试探"
+    },
+    {
+      "name": "短线试探区-920",
+      "direction": "below",
+      "price": 920,
+      "msg": "SNDK跌至$920 - GLM基准回调位下沿,P/E 9.2x,短线小仓位"
+    },
+    {
+      "name": "中线主入场-900",
+      "direction": "below",
+      "price": 900,
+      "msg": "SNDK跌破$900 - 博主长线锚P/E 9x,可3-5股中线建仓"
+    },
+    {
+      "name": "中线主入场-880",
+      "direction": "below",
+      "price": 880,
+      "msg": "SNDK跌至$880 - 中线主入场区下沿,P/E 8.8x,加至5-7股"
+    },
+    {
+      "name": "长线买点-866",
+      "direction": "below",
+      "price": 866,
+      "msg": "SNDK跌破$866 (今日盘前低/GLM极限支撑) - 长线建仓+5-10股"
+    },
+    {
+      "name": "重仓区-850",
+      "direction": "below",
+      "price": 850,
+      "msg": "SNDK跌至$850 - 中长线重仓区(P/E 8.5x),加至10-15股"
+    },
+    {
+      "name": "恐慌错杀-800",
+      "direction": "below",
+      "price": 800,
+      "msg": "SNDK跌至$800 - 恐慌错杀价P/E 8x,长线all-in最佳点"
+    },
+    {
+      "name": "周期反转预警-750",
+      "direction": "below",
+      "price": 750,
+      "msg": "🚨 SNDK跌破$750 - 周期反转风险,博主逻辑可能失效,警惕"
+    },
+    {
+      "name": "突破1000关",
+      "direction": "above",
+      "price": 1000,
+      "msg": "SNDK突破$1000 - 心理整数关口,P/E 10x"
+    },
+    {
+      "name": "财报后冲高-1200",
+      "direction": "above",
+      "price": 1200,
+      "msg": "SNDK达$1200 - 4/30财报后P/E 12x,持仓者考虑减1/3"
+    },
+    {
+      "name": "博主20x锚-2000",
+      "direction": "above",
+      "price": 2000,
+      "msg": "🎯 SNDK达$2000 - 博主长线目标(P/E 20x),全部止盈"
+    },
+    {
+      "name": "单日大跌",
+      "direction": "change_below",
+      "price": -5,
+      "msg": "SNDK单日跌超5% - 检查是否进入入场区"
+    }
+  ],
+  "GOOGL": [
+    {
+      "name": "深度回调-入场区上沿",
+      "direction": "below",
+      "price": 310,
+      "msg": "GOOGL回调至$310 - 进入A方案入场区上沿,可1手试探(止损$265)"
+    },
+    {
+      "name": "深度回调-入场区中点",
+      "direction": "below",
+      "price": 305,
+      "msg": "GOOGL回调至$305 - A方案最佳入场位,可加仓"
+    },
+    {
+      "name": "止损线",
+      "direction": "below",
+      "price": 265,
+      "msg": "🚨 GOOGL跌破$265止损线 - 立即清仓,基本面叙事失效"
+    },
+    {
+      "name": "短期阻力-330",
+      "direction": "above",
+      "price": 330,
+      "msg": "GOOGL达$330 - 原始目标位,持仓者可减1/3锁利润"
+    },
+    {
+      "name": "突破回踩信号-335",
+      "direction": "above",
+      "price": 335,
+      "msg": "GOOGL突破$335 - B方案启动,等回踩$325-330不破再入场"
+    },
+    {
+      "name": "中期目标-360",
+      "direction": "above",
+      "price": 360,
+      "msg": "GOOGL达$360 - 中期目标位(花旗$400的90%),持仓者考虑减1/2"
+    },
+    {
+      "name": "花旗目标-400",
+      "direction": "above",
+      "price": 400,
+      "msg": "🎯 GOOGL达$400 - 花旗目标价,全部止盈"
+    },
+    {
+      "name": "单日大跌",
+      "direction": "change_below",
+      "price": -3,
+      "msg": "GOOGL单日跌超3% - 检查是否进入入场区"
+    },
+    {
+      "name": "单日大涨",
+      "direction": "change_above",
+      "price": 5,
+      "msg": "GOOGL单日涨超5% - 警惕追高,等回调"
+    }
+  ],
+  "0700.HK": [
+    {
+      "name": "入场预警-490",
+      "direction": "below",
+      "price": 490,
+      "msg": "腾讯跌至$490以下，IPO解冻后可入场（目标$543，+10%）"
+    },
+    {
+      "name": "强买入信号-485",
+      "direction": "below",
+      "price": 485,
+      "msg": "腾讯接近52周低$481.60！风险报酬极佳，值得出手"
+    },
+    {
+      "name": "跌破52周低",
+      "direction": "below",
+      "price": 475,
+      "msg": "⚠️ 腾讯跌破52周低$481.60，重新评估，可能继续下探"
+    },
+    {
+      "name": "突破MA20",
+      "direction": "above",
+      "price": 510,
+      "msg": "腾讯站上MA20 $509.53，趋势转好，反弹可能启动"
+    },
+    {
+      "name": "突破密集阻力",
+      "direction": "above",
+      "price": 525,
+      "msg": "腾讯突破密集成交区$525，追涨风险增加，降低入场吸引力"
+    },
+    {
+      "name": "达到10%目标",
+      "direction": "above",
+      "price": 543,
+      "msg": "🎯 腾讯达到$543（+10%目标价/MA60附近），考虑止盈"
+    },
+    {
+      "name": "单日大跌",
+      "direction": "change_below",
+      "price": -3,
+      "msg": "腾讯单日跌超3%，日内抄底机会"
+    },
+    {
+      "name": "单日大涨",
+      "direction": "change_above",
+      "price": 3,
+      "msg": "腾讯单日涨超3%，反弹可能启动，确认突破"
+    }
+  ],
+
+  "000660": [
+    {
+      "name": "回踩MA5入场",
+      "direction": "below",
+      "price": 1050000,
+      "msg": "SK海力士 回踩 ₩1,050K (5日线) — GLM建议的激进入场区"
+    },
+    {
+      "name": "回踩MA20入场",
+      "direction": "below",
+      "price": 970000,
+      "msg": "SK海力士 回踩 ₩970K (20日线) — 稳健入场区"
+    },
+    {
+      "name": "MA60深度支撑",
+      "direction": "below",
+      "price": 913000,
+      "msg": "⚠️ SK海力士 逼近 MA60 ₩913K — 中期趋势线，破位则趋势反转"
+    },
+    {
+      "name": "单日暴跌",
+      "direction": "change_below",
+      "price": -8,
+      "msg": "SK海力士 单日暴跌超8% — 检查是否进入回踩入场区"
+    },
+    {
+      "name": "新高突破",
+      "direction": "above",
+      "price": 1200000,
+      "msg": "SK海力士 突破 ₩1,200K 心理关口 — 主升浪延续"
+    }
+  ],
+
+  "035420": [
+    {
+      "name": "先锋仓入场区",
+      "direction": "below",
+      "price": 210000,
+      "msg": "Naver 回踩 ₩210K — 激进先锋仓入场区 (30%仓位试错)"
+    },
+    {
+      "name": "加仓区-MA5不破",
+      "direction": "below",
+      "price": 205000,
+      "msg": "Naver 回踩 ₩205K (MA5附近) — 先锋仓加仓点"
+    },
+    {
+      "name": "止损线",
+      "direction": "below",
+      "price": 195000,
+      "msg": "🚨 Naver 跌破 ₩195K 前低 — 止损！二次探底确认"
+    },
+    {
+      "name": "站稳确认-买入信号",
+      "direction": "above",
+      "price": 220000,
+      "msg": "✅ Naver 站上 ₩220K (MA20密集区) — 稳健仓入场信号！连续3天收盘确认后建仓"
+    },
+    {
+      "name": "MA60回归目标",
+      "direction": "above",
+      "price": 235000,
+      "msg": "🎯 Naver 达 ₩235K (MA60) — 中期目标达成，考虑减仓"
+    },
+    {
+      "name": "单日大涨确认",
+      "direction": "change_above",
+      "price": 5,
+      "msg": "Naver 单日涨超5% — 反弹趋势确认，检查是否放量"
+    },
+    {
+      "name": "单日大跌",
+      "direction": "change_below",
+      "price": -5,
+      "msg": "Naver 单日跌超5% — 二次探底风险增大"
+    }
+  ],
+
+  "005930": [
+    {
+      "name": "止损位",
+      "direction": "below",
+      "price": 198000,
+      "msg": "⚠️ 三星电子 跌破 ₩198K (MA20+平台低) — GLM 建议止损位"
+    },
+    {
+      "name": "MA60支撑",
+      "direction": "below",
+      "price": 185000,
+      "msg": "🚨 三星电子 跌破 ₩185K (MA60) — 中期趋势失守"
+    },
+    {
+      "name": "突破前高",
+      "direction": "above",
+      "price": 225000,
+      "msg": "三星电子 突破 ₩225K 前高! 放量确认后考虑追入"
+    },
+    {
+      "name": "单日大跌",
+      "direction": "change_below",
+      "price": -5,
+      "msg": "三星电子 单日跌超5% — 检查是否进入回踩区"
+    }
+  ],
+
+  "012450": [
+    {
+      "name": "回调入场",
+      "direction": "below",
+      "price": 1400000,
+      "msg": "韩华航宇 回调到 ₩1,400K — 国防板块入场观察区"
+    },
+    {
+      "name": "新高突破",
+      "direction": "above",
+      "price": 1600000,
+      "msg": "韩华航宇 突破 ₩1,600K 新高 — 订单催化"
+    }
+  ],
+
+  "7709.HK": [
+    {
+      "name": "回调-激进先锋(40%胜率)",
+      "direction": "below",
+      "price": 36,
+      "msg": "7709 SK海力士2x 回到HK$36 (对应原股₩1,100K/MA10) — 激进先锋仓入场 胜率~40% 仅轻仓试错"
+    },
+    {
+      "name": "回调-合理入场(55%胜率)",
+      "direction": "below",
+      "price": 30,
+      "msg": "🟢 7709 SK海力士2x 跌到HK$30 (对应原股₩1,040K) — 合理入场区 胜率~55% 可建主力仓"
+    },
+    {
+      "name": "回调-最优入场(70%胜率)",
+      "direction": "below",
+      "price": 26,
+      "msg": "🏆 7709 SK海力士2x 跌到HK$26 (对应原股₩950-1000K/MA20) — 最优入场区 胜率~70% 大仓建仓"
+    },
+    {
+      "name": "回调-抄底区(85%胜率)",
+      "direction": "below",
+      "price": 20,
+      "msg": "💎 7709 SK海力士2x 跌到HK$20 (对应原股₩810K/MA60) — 深度恐慌抄底价 胜率~85% 重仓 All-in"
+    },
+    {
+      "name": "2x做多-新高突破",
+      "direction": "above",
+      "price": 45,
+      "msg": "🎯 7709 SK海力士2x 突破HK$45 — 主升浪延续! 持仓者可考虑减仓止盈 (2x不宜久持)"
+    },
+    {
+      "name": "2x做多-止盈位",
+      "direction": "above",
+      "price": 50,
+      "msg": "🚀 7709 SK海力士2x 达HK$50 — 强制减仓! 2x ETF不要贪"
+    }
+  ],
+
+  "7747.HK": [
+    {
+      "name": "2x做多-MA5入场",
+      "direction": "below",
+      "price": 82,
+      "msg": "7747 三星2x跌到HK$82 (MA5附近) — 激进先锋仓入场区"
+    },
+    {
+      "name": "2x做多-MA20入场",
+      "direction": "below",
+      "price": 74,
+      "msg": "✅ 7747 三星2x跌到HK$74 (MA20附近) — 稳健入场! 对应原股₩198K回踩"
+    },
+    {
+      "name": "2x做多-恐慌区",
+      "direction": "below",
+      "price": 58,
+      "msg": "🚨 7747 三星2x跌到HK$58 (20日低点) — 原股可能破MA60，检查趋势"
+    },
+    {
+      "name": "2x做多-止盈",
+      "direction": "above",
+      "price": 95,
+      "msg": "🎯 7747 三星2x达HK$95 — 新高! 持仓者考虑减仓，2x别贪"
+    }
+  ]
+}

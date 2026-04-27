@@ -1,0 +1,181 @@
+{
+  "CL=F": {
+    "ticker": "CL=F",
+    "name": "WTI Crude Oil",
+    "last_close": 63.599,
+    "pct_change_1d": -1.76,
+    "ma20": 66.0583,
+    "ma50": 65.6427,
+    "ma200": 74.4212,
+    "rsi14": 41.86,
+    "macd": -0.4071,
+    "macd_signal": -0.2078,
+    "macd_hist": -0.1992,
+    "bb_upper": 68.7922,
+    "bb_lower": 63.3243,
+    "volatility_ann_pct": 33.6,
+    "trend": "下跌",
+    "signals": [
+      "MA20上穿MA50"
+    ]
+  },
+  "GC=F": {
+    "ticker": "GC=F",
+    "name": "Gold",
+    "last_close": 3915.1484,
+    "pct_change_1d": -0.11,
+    "ma20": 3896.1908,
+    "ma50": 3880.4004,
+    "ma200": 3523.3982,
+    "rsi14": 53.36,
+    "macd": 20.0974,
+    "macd_signal": 20.9022,
+    "macd_hist": -0.8048,
+    "bb_upper": 3997.727,
+    "bb_lower": 3794.6547,
+    "volatility_ann_pct": 11.64,
+    "trend": "震荡",
+    "signals": [
+      "MACD死叉"
+    ]
+  },
+  "0883.HK": {
+    "ticker": "0883.HK",
+    "name": "CNOOC",
+    "last_close": 14.421,
+    "pct_change_1d": 0.5,
+    "ma20": 14.0446,
+    "ma50": 14.7283,
+    "ma200": 16.3736,
+    "rsi14": 50.35,
+    "macd": -0.059,
+    "macd_signal": -0.1535,
+    "macd_hist": 0.0945,
+    "bb_upper": 15.0147,
+    "bb_lower": 13.0746,
+    "volatility_ann_pct": 33.21,
+    "trend": "下跌",
+    "signals": [
+      "MA20下穿MA50"
+    ]
+  },
+  "600115.SS": {
+    "ticker": "600115.SS",
+    "name": "China Eastern",
+    "last_close": 4.391,
+    "pct_change_1d": 1.73,
+    "ma20": 4.3298,
+    "ma50": 4.4367,
+    "ma200": 4.0811,
+    "rsi14": 52.05,
+    "macd": -0.0224,
+    "macd_signal": -0.0377,
+    "macd_hist": 0.0153,
+    "bb_upper": 4.5249,
+    "bb_lower": 4.1347,
+    "volatility_ann_pct": 25.05,
+    "trend": "震荡",
+    "signals": [
+      "MA20下穿MA50"
+    ]
+  },
+  "601111.SS": {
+    "ticker": "601111.SS",
+    "name": "Air China",
+    "last_close": 4.7805,
+    "pct_change_1d": 0.03,
+    "ma20": 4.9454,
+    "ma50": 5.0037,
+    "ma200": 5.1166,
+    "rsi14": 39.25,
+    "macd": -0.0588,
+    "macd_signal": -0.0365,
+    "macd_hist": -0.0223,
+    "bb_upper": 5.1603,
+    "bb_lower": 4.7306,
+    "volatility_ann_pct": 22.15,
+    "trend": "下跌",
+    "signals": [
+      "MA20下穿MA50"
+    ]
+  },
+  "600029.SS": {
+    "ticker": "600029.SS",
+    "name": "China Southern",
+    "last_close": 9.0032,
+    "pct_change_1d": -1.42,
+    "ma20": 9.5809,
+    "ma50": 9.4538,
+    "ma200": 9.753,
+    "rsi14": 36.41,
+    "macd": -0.0452,
+    "macd_signal": 0.0343,
+    "macd_hist": -0.0795,
+    "bb_upper": 10.0611,
+    "bb_lower": 9.1007,
+    "volatility_ann_pct": 25.73,
+    "trend": "下跌",
+    "signals": [
+      "MA20上穿MA50",
+      "跌破布林下轨"
+    ]
+  },
+  "NVDA": {
+    "ticker": "NVDA",
+    "name": "NVIDIA",
+    "last_close": 155.978,
+    "pct_change_1d": 1.24,
+    "ma20": 169.4772,
+    "ma50": 171.2834,
+    "ma200": 131.3269,
+    "rsi14": 39.38,
+    "macd": -4.0149,
+    "macd_signal": -1.346,
+    "macd_hist": -2.6689,
+    "bb_upper": 189.0678,
+    "bb_lower": 149.8866,
+    "volatility_ann_pct": 45.91,
+    "trend": "下跌",
+    "signals": [
+      "MA20下穿MA50"
+    ]
+  },
+  "BIDU": {
+    "ticker": "BIDU",
+    "name": "Baidu",
+    "last_close": 97.46,
+    "pct_change_1d": 2.4,
+    "ma20": 100.1506,
+    "ma50": 107.777,
+    "ma200": 111.337,
+    "rsi14": 39.29,
+    "macd": -3.3933,
+    "macd_signal": -3.382,
+    "macd_hist": -0.0112,
+    "bb_upper": 107.5214,
+    "bb_lower": 92.7798,
+    "volatility_ann_pct": 32.08,
+    "trend": "下跌",
+    "signals": [
+      "MA20下穿MA50"
+    ]
+  },
+  "9988.HK": {
+    "ticker": "9988.HK",
+    "name": "Alibaba HK",
+    "last_close": 122.0848,
+    "pct_change_1d": -0.17,
+    "ma20": 115.8366,
+    "ma50": 112.9662,
+    "ma200": 117.4091,
+    "rsi14": 64.25,
+    "macd": 3.4259,
+    "macd_signal": 2.6517,
+    "macd_hist": 0.7742,
+    "bb_upper": 127.1719,
+    "bb_lower": 104.5014,
+    "volatility_ann_pct": 23.41,
+    "trend": "上涨",
+    "signals": []
+  }
+}

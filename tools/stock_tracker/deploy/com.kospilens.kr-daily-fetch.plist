@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.kospilens.kr-daily-fetch</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/python3</string>
+        <string>/Users/dabuniu/lexi_project/agent-reach/Agent-Reach/tools/stock_tracker/fetch_kr.py</string>
+        <string>--all</string>
+        <string>--timeframe</string>
+        <string>day</string>
+        <string>--save</string>
+    </array>
+
+    <!-- 每天 14:35 CST = KST 15:35 (韩股收盘后 5 分钟, 确保最终价) -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>14</integer>
+        <key>Minute</key>
+        <integer>35</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/kr-daily-fetch.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/kr-daily-fetch.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>
